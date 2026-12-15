@@ -1,0 +1,52 @@
+name: forensic-kp
+
+x-pg: &pg
+  image: postgres:17
+  environment:
+    POSTGRES_DB: forensics
+    POSTGRES_USER: postgres
+    POSTGRES_PASSWORD: ${DB_ADMIN_PASSWORD:?Set DB_ADMIN_PASSWORD in .env}
+  healthcheck:
+    test: ["CMD", "pg_isready", "-h", "127.0.0.1", "-U", "postgres", "-d", "forensics"]
+    interval: 2s
+    timeout: 3s
+    retries: 30
+
+x-admin-env: &admin-env
+  DB_NAME: forensics
+  DB_USER: postgres
+  DB_PASSWORD: ${DB_ADMIN_PASSWORD:?Set DB_ADMIN_PASSWORD in .env}
+  DB_APP_PASSWORD: ${DB_APP_PASSWORD:?Set DB_APP_PASSWORD in .env}
+
+services:
+  db:
+    <<: *pg
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+  setup:
+    build: .
+    environment:
+      <<: *admin-env
+      DB_HOST: db
+    depends_on:
+      db:
+        condition: service_healthy
+    command: ["python", "-m", "forensic.admin", "prepare", "--seed"]
+  test-db:
+    <<: *pg
+    profiles: [test]
+    tmpfs:
+      - /var/lib/postgresql/data
+  tests:
+    build: .
+    profiles: [test]
+    environment:
+      <<: *admin-env
+      DB_HOST: test-db
+    depends_on:
+      test-db:
+        condition: service_healthy
+    command: ["python", "-m", "pytest", "-q"]
+
+volumes:
+  postgres_data:
