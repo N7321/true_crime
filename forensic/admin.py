@@ -44,6 +44,8 @@ def prepare(*, revision="head", seed=False):
             if seed:
                 with engine.begin() as conn:
                     execute_script(conn, "data/seed.sql")
+                    if conn.execute(text("SELECT to_regclass('forensic.mv_monthly_episode_counts')")).scalar():
+                        conn.execute(text("SELECT forensic.refresh_monthly_episode_counts()"))
     finally:
         engine.dispose()
 

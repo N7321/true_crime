@@ -8,6 +8,7 @@ from sqlalchemy.exc import DBAPIError
 from forensic.catalog import router as catalog_router
 from forensic.db import make_engine
 from forensic.operations import router as operations_router
+from forensic.reporting import router as reporting_router
 
 
 ERRORS = {
@@ -36,6 +37,7 @@ async def lifespan(app):
 app = FastAPI(title="Учёт криминалистических данных", version="1.0", lifespan=lifespan)
 app.include_router(catalog_router)
 app.include_router(operations_router)
+app.include_router(reporting_router)
 
 
 @app.exception_handler(DBAPIError)

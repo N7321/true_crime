@@ -61,5 +61,31 @@ services:
         condition: service_healthy
     command: ["python", "-m", "pytest", "-q"]
 
+  bench-db:
+    <<: *pg
+    profiles: [benchmark]
+    environment:
+      POSTGRES_DB: forensic_benchmark
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: ${DB_ADMIN_PASSWORD:?Set DB_ADMIN_PASSWORD in .env}
+    healthcheck:
+      test: ["CMD", "pg_isready", "-h", "127.0.0.1", "-U", "postgres", "-d", "forensic_benchmark"]
+      interval: 2s
+      timeout: 3s
+      retries: 30
+    tmpfs:
+      - /var/lib/postgresql/data
+  benchmark:
+    build: .
+    profiles: [benchmark]
+    environment:
+      <<: *admin-env
+      DB_HOST: bench-db
+      DB_NAME: forensic_benchmark
+    depends_on:
+      bench-db:
+        condition: service_healthy
+    command: ["python", "-m", "forensic.benchmark"]
+
 volumes:
   postgres_data:

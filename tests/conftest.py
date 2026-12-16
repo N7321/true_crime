@@ -1,10 +1,13 @@
+import os
 from datetime import datetime, timezone
 
 import pytest
+from fastapi.testclient import TestClient
 from sqlalchemy import text
 
 from forensic.admin import prepare
-from forensic.db import make_engine
+from forensic.db import APP_USER, make_engine
+from forensic.main import app
 
 
 @pytest.fixture(scope="session")
@@ -70,3 +73,11 @@ def episode_payload():
         "description": "Сценарий проверки",
         "indicators": [{"indicator_id": 1, "rationale": "Зафиксирован признак"}],
     }
+
+
+@pytest.fixture
+def client(db, monkeypatch):
+    monkeypatch.setenv("DB_USER", APP_USER)
+    monkeypatch.setenv("DB_PASSWORD", os.environ["DB_APP_PASSWORD"])
+    with TestClient(app) as session:
+        yield session

@@ -1,19 +1,4 @@
-import os
-
-import pytest
-from fastapi.testclient import TestClient
 from sqlalchemy import text
-
-from forensic.db import APP_USER
-from forensic.main import app
-
-
-@pytest.fixture
-def client(db, monkeypatch):
-    monkeypatch.setenv("DB_USER", APP_USER)
-    monkeypatch.setenv("DB_PASSWORD", os.environ["DB_APP_PASSWORD"])
-    with TestClient(app) as session:
-        yield session
 
 
 def test_catalog_crud(client, registry):
