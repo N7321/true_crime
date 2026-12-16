@@ -2,3 +2,7 @@ alembic==1.16.5
 SQLAlchemy==2.0.44
 psycopg[binary]==3.2.12
 pytest==8.4.2
+fastapi==0.121.3
+pydantic==2.12.3
+uvicorn==0.38.0
+httpx==0.28.1
