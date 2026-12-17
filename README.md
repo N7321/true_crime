@@ -40,13 +40,3 @@ docker compose --profile test run --build --rm tests
 Для демонстрации динамики выполните `GET /reports/monthly-district-activity?from_month=2025-01-01&until_month=2025-05-01`. Отчёт включает месяцы без эпизодов, изменение к предыдущему месяцу и накопительный итог. Сводку `GET /reports/monthly-summary` можно обновить через `POST /reports/monthly-summary/refresh`.
 
 [Описания запросов и представлений](docs/analytics.md) · [Результаты измерений и их воспроизведение](docs/benchmark/README.md)
-
-## Распределение по участникам
-
-| Участник | Доля БД / бэкенда | Часть проекта и ключевые файлы |
-| --- | --- | --- |
-| № 1 | 50% / 0% | Модель, схема и целостность: `docs/model.md`, миграции `001`–`002`, аудит в `forensic/sql/schema/001_initial.sql`, `forensic/admin.py`, начальные данные, отчёты 01–02, `tests/test_schema.py` и основа Docker Compose. |
-| № 2 | 25% / 50% | Бизнес-функции в миграции `003`, каталоги и операции API, отчёты 03–04, транзакции и конкуренция: `forensic/catalog.py`, `forensic/operations.py`, `docs/transactions.md`, `tests/test_api.py`, `tests/test_concurrency.py`. |
-| № 3 | 25% / 50% | Миграция `004`, отчёты 05–08 и API всех отчётов в `forensic/reporting.py`, тесты аналитики, генератор и замеры в `forensic/benchmark.py` и `docs/benchmark`. |
-
-Пакеты первого, второго и третьего коммитов и инструкция по их применению передаются команде вместе с полной рабочей копией.
