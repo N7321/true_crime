@@ -11,8 +11,7 @@ docker compose up --build -d
 docker compose ps -a
 ~~~
 
-Откройте [Swagger UI](http://127.0.0.1:8000/docs). Сервис `setup` применит Alembic-миграции и загрузит синтетические данные. Его выход с кодом 0 означает завершение настройки. API работает под ролью `forensic_app`. PostgreSQL доступен контейнерам по внутренней сети Compose.
-
+Откройте http://127.0.0.1:8000/docs
 ## Демонстрация
 
 1. Получите дело и место через `GET /cases/1` и `GET /scenes/1`. Создайте эпизод через `POST /episodes`. Используйте `case_id: 1`, `scene_id: 1`, `occurred_at: "2025-03-04T10:15:00+03:00"`, категорию, описание и массив `indicators` с элементом `{"indicator_id": 2, "rationale": "Учебное совпадение"}`. Получите карточку через `GET /episodes/{id}`.
